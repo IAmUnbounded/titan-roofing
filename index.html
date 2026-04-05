@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Titan Roofing & Exteriors Tomball | Premium Roof Installations</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           CSS CUSTOM PROPERTIES
+           ============================================ */
+        :root {
+            --navy-deep: #080E1A;
+            --navy: #0B1426;
+            --navy-mid: #111D35;
+            --charcoal: #1A2540;
+            --charcoal-light: #243050;
+            --gold: #D4A43A;
+            --gold-bright: #E8B84B;
+            --gold-light: #F2D078;
+            --gold-pale: rgba(212, 164, 58, 0.12);
+            --white: #FFFFFF;
+            --off-white: #F0EFEB;
+            --gray-100: #E8E6E1;
+            --gray-200: #C8C5BC;
+            --gray-300: #9B9789;
+            --gray-400: #6B6862;
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Outfit', system-ui, sans-serif;
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* ============================================
+           RESET & BASE
+           ============================================ */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--navy-deep);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        /* ============================================
+           GRAIN OVERLAY
+           ============================================ */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            background-repeat: repeat;
+            background-size: 256px 256px;
+        }
+
+        /* ============================================
+           UTILITY
+           ============================================ */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 4vw, 4rem);
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-label::before {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3.25rem);
+            font-weight: 700;
+            line-height: 1.15;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--gray-300);
+            max-width: 540px;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.25rem 0;
+            transition: all 0.5s var(--ease-out-quart);
+        }
+
+        .nav.scrolled {
+            background: rgba(8, 14, 26, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(212, 164, 58, 0.08);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+        }
+
+        .nav-logo-text {
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 1.15rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            line-height: 1.2;
+        }
+
+        .nav-logo-text span {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: 400;
+            letter-spacing: 0.15em;
+            color: var(--gray-300);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--gray-200);
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            font-size: 0.8rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.06em !important;
+            color: var(--navy-deep) !important;
+            background: var(--gold);
+            padding: 0.65rem 1.5rem;
+            border-radius: 2px;
+            transition: all 0.3s ease !important;
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-bright) !important;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 20px rgba(212, 164, 58, 0.3);
+        }
+
+        /* Mobile nav */
+        .nav-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            z-index: 1001;
+        }
+
+        .nav-mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        /* ============================================
+           HERO SECTION
+           ============================================ */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: flex-end;
+            padding-bottom: clamp(4rem, 10vh, 8rem);
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 40%;
+            transform: scale(1.05);
+            animation: heroZoom 20s ease-out forwards;
+        }
+
+        @keyframes heroZoom {
+            to { transform: scale(1); }
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg,
+                    rgba(8, 14, 26, 0.55) 0%,
+                    rgba(8, 14, 26, 0.4) 30%,
+                    rgba(8, 14, 26, 0.6) 60%,
+                    rgba(8, 14, 26, 0.95) 100%
+                ),
+                linear-gradient(90deg,
+                    rgba(8, 14, 26, 0.7) 0%,
+                    rgba(8, 14, 26, 0.2) 60%
+                );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 780px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(212, 164, 58, 0.1);
+            border: 1px solid rgba(212, 164, 58, 0.25);
+            padding: 0.5rem 1.25rem;
+            border-radius: 2px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.3s forwards;
+        }
+
+        .hero-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.75rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.05;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 1s var(--ease-out-expo) 0.5s forwards;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        .hero-description {
+            font-size: clamp(1rem, 1.5vw, 1.15rem);
+            color: var(--gray-200);
+            max-width: 520px;
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            opacity: 0;
+            animation: fadeUp 1s var(--ease-out-expo) 0.7s forwards;
+        }
+
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 1s var(--ease-out-expo) 0.9s forwards;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--gold);
+            color: var(--navy-deep);
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 1.1rem 2.5rem;
+            border-radius: 2px;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-bright);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(212, 164, 58, 0.35);
+        }
+
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(3px);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--white);
+            padding: 1.1rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            transition: all 0.4s var(--ease-out-expo);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            right: clamp(1.5rem, 4vw, 4rem);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            opacity: 0;
+            animation: fadeIn 1s ease 1.5s forwards;
+        }
+
+        .hero-scroll-indicator span {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gray-300);
+            writing-mode: vertical-rl;
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 50px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 1; transform: scaleY(1); }
+            50% { opacity: 0.3; transform: scaleY(0.6); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ============================================
+           STATS BAR
+           ============================================ */
+        .stats-bar {
+            position: relative;
+            z-index: 5;
+            margin-top: -3rem;
+            margin-bottom: 6rem;
+        }
+
+        .stats-bar-inner {
+            background: var(--charcoal);
+            border: 1px solid rgba(212, 164, 58, 0.08);
+            border-radius: 4px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            overflow: hidden;
+        }
+
+        .stat-item {
+            padding: 2.5rem 2rem;
+            text-align: center;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .stat-item:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 20%;
+            height: 60%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .stat-item:hover {
+            background: rgba(212, 164, 58, 0.04);
+        }
+
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 3.5vw, 2.75rem);
+            font-weight: 700;
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray-300);
+        }
+
+        /* ============================================
+           SERVICES SECTION
+           ============================================ */
+        .services {
+            padding: 6rem 0 8rem;
+            position: relative;
+        }
+
+        .services::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(80%, 600px);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 164, 58, 0.15), transparent);
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .services-header .section-label {
+            justify-content: center;
+        }
+
+        .services-header .section-label::before {
+            display: block;
+        }
+
+        .services-header .section-label::after {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .services-header .section-subtitle {
+            margin: 1rem auto 0;
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(180deg, var(--charcoal) 0%, var(--navy-mid) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.5s var(--ease-out-expo);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 164, 58, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            border: 1px solid rgba(212, 164, 58, 0.15);
+            transition: all 0.4s ease;
+        }
+
+        .service-card:hover .service-icon {
+            background: rgba(212, 164, 58, 0.18);
+            border-color: rgba(212, 164, 58, 0.3);
+            transform: scale(1.05);
+        }
+
+        .service-icon svg {
+            width: 32px;
+            height: 32px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .service-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .service-card p {
+            font-size: 0.92rem;
+            color: var(--gray-300);
+            line-height: 1.75;
+            font-weight: 300;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.75rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--gold);
+            transition: gap 0.3s ease;
+        }
+
+        .service-link:hover {
+            gap: 0.85rem;
+        }
+
+        .service-link svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* ============================================
+           ABOUT / FEATURED SECTION
+           ============================================ */
+        .about {
+            padding: 6rem 0 8rem;
+            position: relative;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            transition: transform 0.6s var(--ease-out-expo);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.03);
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 1px solid rgba(212, 164, 58, 0.1);
+            border-radius: 4px;
+            pointer-events: none;
+        }
+
+        .about-accent-box {
+            position: absolute;
+            bottom: -2rem;
+            right: -2rem;
+            background: var(--gold);
+            color: var(--navy-deep);
+            padding: 1.5rem 2rem;
+            border-radius: 3px;
+            z-index: 2;
+        }
+
+        .about-accent-box .accent-number {
+            font-family: var(--font-display);
+            font-size: 2.25rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-accent-box .accent-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+
+        .about-content .section-title {
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content .section-subtitle {
+            margin-bottom: 2rem;
+        }
+
+        .about-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+            color: var(--gray-200);
+            font-weight: 300;
+        }
+
+        .about-features li svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ============================================
+           PROJECTS / GALLERY SECTION
+           ============================================ */
+        .projects {
+            padding: 6rem 0 8rem;
+            position: relative;
+            background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-deep) 100%);
+        }
+
+        .projects-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            margin-bottom: 4rem;
+        }
+
+        .projects-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            group: true;
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            transition: transform 0.7s var(--ease-out-expo);
+        }
+
+        .project-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg,
+                rgba(8, 14, 26, 0.95) 0%,
+                rgba(8, 14, 26, 0.3) 40%,
+                transparent 70%
+            );
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            opacity: 0.7;
+            transition: opacity 0.4s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            opacity: 1;
+        }
+
+        .project-tag {
+            display: inline-flex;
+            align-self: flex-start;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(212, 164, 58, 0.12);
+            border: 1px solid rgba(212, 164, 58, 0.2);
+            padding: 0.3rem 0.75rem;
+            border-radius: 2px;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-overlay h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+
+        .project-overlay p {
+            font-size: 0.82rem;
+            color: var(--gray-300);
+            font-weight: 300;
+        }
+
+        /* ============================================
+           REVIEWS SECTION
+           ============================================ */
+        .reviews {
+            padding: 6rem 0 8rem;
+            position: relative;
+        }
+
+        .reviews::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(80%, 600px);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 164, 58, 0.15), transparent);
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .reviews-header .section-label {
+            justify-content: center;
+        }
+
+        .reviews-header .section-label::after {
+            content: '';
+            width: 2rem;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: var(--charcoal);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+            padding: 2.5rem;
+            transition: all 0.4s var(--ease-out-expo);
+            position: relative;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 164, 58, 0.1);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .review-quote {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: rgba(212, 164, 58, 0.1);
+            line-height: 1;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 1.25rem;
+        }
+
+        .review-stars svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--gold);
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--gray-200);
+            line-height: 1.8;
+            font-weight: 300;
+            font-style: italic;
+            margin-bottom: 1.75rem;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .review-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            border: 2px solid rgba(212, 164, 58, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .review-author-info h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .review-author-info span {
+            font-size: 0.75rem;
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        /* ============================================
+           FREE ESTIMATOR / CTA SECTION
+           ============================================ */
+        .estimator {
+            padding: 6rem 0 8rem;
+            position: relative;
+        }
+
+        .estimator-box {
+            position: relative;
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--navy-mid) 100%);
+            border: 1px solid rgba(212, 164, 58, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 480px;
+        }
+
+        .estimator-box::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 164, 58, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .estimator-content {
+            padding: clamp(2.5rem, 5vw, 4rem);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .estimator-content .section-title {
+            margin-bottom: 1rem;
+        }
+
+        .estimator-content .section-subtitle {
+            margin-bottom: 2.5rem;
+        }
+
+        .estimator-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.9rem 1.25rem;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 3px;
+            color: var(--white);
+            font-family: var(--font-body);
+            font-size: 0.88rem;
+            font-weight: 400;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .form-input:focus {
+            border-color: var(--gold);
+            background: rgba(212, 164, 58, 0.04);
+            box-shadow: 0 0 0 3px rgba(212, 164, 58, 0.08);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1L6 6L11 1' stroke='%239B9789' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1.25rem center;
+            padding-right: 3rem;
+        }
+
+        .estimator-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .estimator-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .estimator-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, var(--charcoal) 0%, transparent 30%);
+        }
+
+        /* ============================================
+           LOCATION / MAP SECTION
+           ============================================ */
+        .location {
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .location::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(80%, 600px);
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(212, 164, 58, 0.15), transparent);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .location-map {
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            height: 400px;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            filter: grayscale(0.6) brightness(0.7) contrast(1.1);
+            transition: filter 0.4s ease;
+        }
+
+        .location-map:hover iframe {
+            filter: grayscale(0.2) brightness(0.8) contrast(1.05);
+        }
+
+        .location-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .location-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.25rem;
+        }
+
+        .location-detail-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-pale);
+            border: 1px solid rgba(212, 164, 58, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .location-detail-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+        }
+
+        .location-detail-content h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+        }
+
+        .location-detail-content p,
+        .location-detail-content a {
+            font-size: 0.9rem;
+            color: var(--gray-300);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .location-detail-content a:hover {
+            color: var(--gold);
+        }
+
+        .location-directions-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.9rem 2rem;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+
+        .location-directions-btn:hover {
+            background: var(--gold);
+            color: var(--navy-deep);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 164, 58, 0.25);
+        }
+
+        .location-directions-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .location-map {
+                height: 300px;
+            }
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 5rem 0 2rem;
+            background: var(--navy-deep);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand .nav-logo {
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-brand p {
+            font-size: 0.88rem;
+            color: var(--gray-400);
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 300px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            border-color: var(--gold);
+            background: rgba(212, 164, 58, 0.08);
+        }
+
+        .footer-social a svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--gray-300);
+            transition: fill 0.3s ease;
+        }
+
+        .footer-social a:hover svg {
+            fill: var(--gold);
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-col ul a {
+            font-size: 0.88rem;
+            color: var(--gray-400);
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul a:hover {
+            color: var(--gold);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--gold);
+            fill: none;
+            stroke-width: 1.5;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item span {
+            font-size: 0.88rem;
+            color: var(--gray-400);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .footer-bottom p {
+            font-size: 0.78rem;
+            color: var(--gray-400);
+            font-weight: 300;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.78rem;
+            color: var(--gray-400);
+            font-weight: 300;
+            transition: color 0.3s ease;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ============================================
+           RESPONSIVE
+           ============================================ */
+        @media (max-width: 1024px) {
+            .services-grid,
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid .service-card:last-child {
+                grid-column: span 2;
+                max-width: 50%;
+                margin: 0 auto;
+            }
+
+            .projects-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .projects-gallery .project-card:last-child {
+                grid-column: auto;
+            }
+
+            .about-grid {
+                gap: 3rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-mobile-toggle {
+                display: flex;
+            }
+
+            .nav-mobile-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .nav-mobile-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-mobile-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .nav-links.active {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                inset: 0;
+                background: rgba(8, 14, 26, 0.97);
+                backdrop-filter: blur(20px);
+                justify-content: center;
+                align-items: center;
+                gap: 2.5rem;
+                z-index: 999;
+            }
+
+            .nav-links.active a {
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                min-height: 90vh;
+            }
+
+            .hero h1 {
+                font-size: clamp(2.25rem, 7vw, 3.5rem);
+            }
+
+            .stats-bar-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .stat-item:nth-child(1)::after,
+            .stat-item:nth-child(3)::after {
+                right: 0;
+                top: 20%;
+                height: 60%;
+            }
+
+            .services-grid,
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid .service-card:last-child {
+                grid-column: auto;
+                max-width: 100%;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image img {
+                height: 320px;
+            }
+
+            .about-accent-box {
+                bottom: -1.5rem;
+                right: 1rem;
+            }
+
+            .projects-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-gallery .project-card:last-child {
+                grid-column: auto;
+            }
+
+            .estimator-box {
+                grid-template-columns: 1fr;
+            }
+
+            .estimator-image {
+                height: 280px;
+                order: -1;
+            }
+
+            .estimator-image::after {
+                background: linear-gradient(180deg, transparent 50%, var(--charcoal) 100%);
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .hero-scroll-indicator {
+                display: none;
+            }
+
+            .projects-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-primary,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .stat-item {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#" class="nav-logo">
+                <svg class="nav-logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 4L38 18V38H28V28H14V38H4V18L21 4Z" stroke="#D4A43A" stroke-width="1.5" fill="none"/>
+                    <path d="M13 22L21 14L29 22" stroke="#D4A43A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                    <path d="M15 20L21 14L27 20" stroke="#D4A43A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <path d="M30 10H34V15" stroke="#D4A43A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="nav-logo-text">
+                    TITAN
+                    <span>Roofing & Exteriors</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#estimator">Estimator</a></li>
+                <li><a href="#estimator" class="nav-cta">Get Free Quote</a></li>
+            </ul>
+
+            <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         HERO SECTION
+         ========================================== -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="images/gmaps/photo-04.jpg" alt="Beautiful residential home with premium Titan roofing" loading="eager">
+        </div>
+
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <svg viewBox="0 0 14 14" fill="none"><path d="M7 1L8.8 4.6L12.8 5.2L9.9 8L10.6 12L7 10.1L3.4 12L4.1 8L1.2 5.2L5.2 4.6L7 1Z" fill="#D4A43A"/></svg>
+                Tomball's Most Trusted Roofing Contractor
+            </div>
+
+            <h1>Durable &<br>High-Quality Roof<br><em>Installations</em></h1>
+
+            <p class="hero-description">
+                We deliver expert craftsmanship, premium materials, and unmatched reliability for every roofing project. Protecting what matters most to you.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#estimator" class="btn-primary">
+                    Get Free Estimate
+                    <svg viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a href="#projects" class="btn-outline">
+                    View Our Work
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STATS BAR
+         ========================================== -->
+    <div class="stats-bar">
+        <div class="container">
+            <div class="stats-bar-inner reveal">
+                <div class="stat-item">
+                    <div class="stat-number" data-count="850">0</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="15">0</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="100">0</div>
+                    <div class="stat-label">Satisfaction Rate %</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" data-count="25">0</div>
+                    <div class="stat-label">Year Warranties</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SERVICES SECTION
+         ========================================== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="services-header reveal">
+                <div class="section-label">What We Offer</div>
+                <h2 class="section-title">Comprehensive Roofing<br>Solutions</h2>
+                <p class="section-subtitle">From initial consultation to final installation, we provide end-to-end roofing services backed by industry-leading warranties.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Service 1: Installation Packages -->
+                <div class="service-card reveal reveal-delay-1">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 32 32">
+                            <path d="M16 3L30 14V29H22V21H10V29H2V14L16 3Z"/>
+                            <path d="M10 14H22"/>
+                            <path d="M16 8V14"/>
+                            <circle cx="16" cy="18" r="1.5"/>
+                        </svg>
+                    </div>
+                    <h3>Installation Packages</h3>
+                    <p>Complete roof installation tailored to your home. Choose from asphalt shingles, metal roofing, tile, and more with expert fitting.</p>
+                    <a href="#estimator" class="service-link">
+                        Learn More
+                        <svg viewBox="0 0 16 16"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor"/></svg>
+                    </a>
+                </div>
+
+                <!-- Service 2: Warranty -->
+                <div class="service-card reveal reveal-delay-2">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 32 32">
+                            <path d="M16 3L4 8V15C4 22.18 9.08 28.84 16 30C22.92 28.84 28 22.18 28 15V8L16 3Z"/>
+                            <path d="M11 16L14.5 19.5L22 12"/>
+                        </svg>
+                    </div>
+                    <h3>Warranty Protection</h3>
+                    <p>Industry-leading 25-year warranties on materials and labor. Rest easy knowing your investment is fully protected for decades.</p>
+                    <a href="#" class="service-link">
+                        Learn More
+                        <svg viewBox="0 0 16 16"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor"/></svg>
+                    </a>
+                </div>
+
+                <!-- Service 3: Premium Materials -->
+                <div class="service-card reveal reveal-delay-3">
+                    <div class="service-icon">
+                        <svg viewBox="0 0 32 32">
+                            <path d="M4 24L16 6L28 24H4Z"/>
+                            <path d="M10 24L16 14L22 24"/>
+                            <circle cx="16" cy="20" r="1.5"/>
+                            <path d="M14 17H18"/>
+                        </svg>
+                    </div>
+                    <h3>Premium Materials</h3>
+                    <p>We source only top-grade materials from trusted manufacturers. Superior durability, energy efficiency, and curb appeal guaranteed.</p>
+                    <a href="#" class="service-link">
+                        Learn More
+                        <svg viewBox="0 0 16 16"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         ========================================== -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image-wrapper reveal">
+                    <div class="about-image">
+                        <img src="images/gmaps/photo-09.jpg" alt="Titan Roofing & Metals branded trailer at job site">
+                    </div>
+                    <div class="about-accent-box">
+                        <div class="accent-number">5.0</div>
+                        <div class="accent-label">Google Rating</div>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <div class="section-label reveal">About Titan</div>
+                    <h2 class="section-title reveal reveal-delay-1">Clean, Fast<br>& Reliable</h2>
+                    <p class="section-subtitle reveal reveal-delay-2">
+                        Titan Roofing & Exteriors has proudly served the Tomball community for over 15 years. We're not just contractors &mdash; we're your neighbors, dedicated to protecting your home with the highest standards of quality.
+                    </p>
+                    <ul class="about-features reveal reveal-delay-3">
+                        <li>
+                            <svg viewBox="0 0 20 20"><path d="M5 10L8.5 13.5L15 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Licensed, bonded & fully insured
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20"><path d="M5 10L8.5 13.5L15 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Free storm damage inspections
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20"><path d="M5 10L8.5 13.5L15 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            Insurance claim assistance included
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 20 20"><path d="M5 10L8.5 13.5L15 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            GAF Master Elite certified contractor
+                        </li>
+                    </ul>
+                    <a href="#estimator" class="btn-primary reveal reveal-delay-4">
+                        Schedule Inspection
+                        <svg viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         PROJECTS / GALLERY SECTION
+         ========================================== -->
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="projects-header">
+                <div>
+                    <div class="section-label reveal">Recent Projects</div>
+                    <h2 class="section-title reveal reveal-delay-1">Our Project<br>Gallery</h2>
+                </div>
+                <a href="#" class="btn-outline reveal reveal-delay-2">
+                    View All Projects
+                </a>
+            </div>
+
+            <div class="projects-gallery">
+                <div class="project-card reveal reveal-delay-1">
+                    <img src="images/gmaps/photo-02.jpg" alt="Standing seam metal roof installation">
+                    <div class="project-overlay">
+                        <span class="project-tag">Metal Roofing</span>
+                        <h4>Standing Seam Installation</h4>
+                        <p>Premium metal roof with 50-year lifespan</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-2">
+                    <img src="images/gmaps/photo-07.jpg" alt="Red metal roof on commercial building">
+                    <div class="project-overlay">
+                        <span class="project-tag">Commercial</span>
+                        <h4>Metal Roof Replacement</h4>
+                        <p>Full commercial reroofing with standing seam panels</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-3">
+                    <img src="images/gmaps/photo-03.jpg" alt="Crew installing metal roof on commercial property">
+                    <div class="project-overlay">
+                        <span class="project-tag">In Progress</span>
+                        <h4>Commercial Metal Install</h4>
+                        <p>Active crew installing new metal roofing system</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-1">
+                    <img src="images/gmaps/photo-18.jpg" alt="Commercial building with completed metal roof">
+                    <div class="project-overlay">
+                        <span class="project-tag">Completed</span>
+                        <h4>Commercial Facility Roof</h4>
+                        <p>Full metal roofing system with gutter install</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-2">
+                    <img src="images/gmaps/photo-15.jpg" alt="Roof underlayment installation aerial view">
+                    <div class="project-overlay">
+                        <span class="project-tag">New Build</span>
+                        <h4>Multi-Hip Roof System</h4>
+                        <p>Complex roof geometry with premium underlayment</p>
+                    </div>
+                </div>
+
+                <div class="project-card reveal reveal-delay-3">
+                    <img src="images/gmaps/photo-14.jpg" alt="Gutter and downspout installation by pool">
+                    <div class="project-overlay">
+                        <span class="project-tag">Gutters</span>
+                        <h4>Custom Gutter System</h4>
+                        <p>Seamless gutter with rain barrel collection</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         REVIEWS SECTION
+         ========================================== -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <div class="section-label reveal">Client Reviews</div>
+                <h2 class="section-title reveal reveal-delay-1">What Our Clients Say</h2>
+                <p class="section-subtitle reveal reveal-delay-2" style="margin: 1rem auto 0; text-align: center;">Real feedback from homeowners and businesses throughout the Tomball area.</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card reveal reveal-delay-1">
+                    <div class="review-quote">&ldquo;</div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                    </div>
+                    <p class="review-text">"Titan replaced our entire roof after the last hail storm. They handled our insurance claim, kept us informed at every step, and finished ahead of schedule. Absolutely top-notch work."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">MR</div>
+                        <div class="review-author-info">
+                            <h5>Marcus Reynolds</h5>
+                            <span>Tomball, TX &mdash; Residential</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card reveal reveal-delay-2">
+                    <div class="review-quote">&ldquo;</div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                    </div>
+                    <p class="review-text">"We own several rental properties and use Titan exclusively. Their pricing is fair, their crews are professional and clean, and the quality speaks for itself. Highly recommend them."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">SH</div>
+                        <div class="review-author-info">
+                            <h5>Sarah Hutchinson</h5>
+                            <span>Spring, TX &mdash; Multi-Property</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card reveal reveal-delay-3">
+                    <div class="review-quote">&ldquo;</div>
+                    <div class="review-stars">
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                        <svg viewBox="0 0 16 16"><path d="M8 1L10 5.5L15 6.1L11.5 9.5L12.3 14.5L8 12.2L3.7 14.5L4.5 9.5L1 6.1L6 5.5L8 1Z"/></svg>
+                    </div>
+                    <p class="review-text">"The metal roof they installed on our warehouse looks incredible and has already cut our cooling costs by 30%. The team was efficient, safe, and respectful of our business operations."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JW</div>
+                        <div class="review-author-info">
+                            <h5>James Whitfield</h5>
+                            <span>Magnolia, TX &mdash; Commercial</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FREE ESTIMATOR SECTION
+         ========================================== -->
+    <section class="estimator" id="estimator">
+        <div class="container">
+            <div class="estimator-box reveal">
+                <div class="estimator-content">
+                    <div class="section-label">Free Estimator</div>
+                    <h2 class="section-title">Get Your Free<br>Roof Estimate</h2>
+                    <p class="section-subtitle">Tell us about your project and receive a detailed, no-obligation estimate within 24 hours.</p>
+
+                    <form class="estimator-form" onsubmit="handleFormSubmit(event)">
+                        <div class="form-row">
+                            <input type="text" class="form-input" placeholder="Full Name" required>
+                            <input type="tel" class="form-input" placeholder="Phone Number" required>
+                        </div>
+                        <input type="email" class="form-input" placeholder="Email Address" required>
+                        <select class="form-input form-select" required>
+                            <option value="" disabled selected>Select Service Type</option>
+                            <option value="installation">New Roof Installation</option>
+                            <option value="replacement">Roof Replacement</option>
+                            <option value="repair">Roof Repair</option>
+                            <option value="inspection">Storm Damage Inspection</option>
+                            <option value="commercial">Commercial Roofing</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <textarea class="form-input" rows="3" placeholder="Tell us about your project..." style="resize: vertical;"></textarea>
+                        <button type="submit" class="btn-primary" style="border: none; width: 100%; justify-content: center;">
+                            Request Free Estimate
+                            <svg viewBox="0 0 18 18" fill="none"><path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="estimator-image">
+                    <img src="images/gmaps/photo-10.jpg" alt="Roof underlayment installation in progress">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         LOCATION / MAP SECTION
+         ========================================== -->
+    <section class="location" id="location">
+        <div class="container">
+            <div class="section-label reveal" style="margin-bottom: 3rem;">Find Us</div>
+            <div class="location-grid">
+                <div class="location-map reveal reveal-delay-1">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3454.5!2d-95.6150869!3d30.0145409!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640d3f81a8a0285%3A0x11d89cda3305d434!2sTitan%20Roofing%20%26%20Exteriors%20Tomball!5e0!3m2!1sen!2sus!4v1"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Titan Roofing & Exteriors Tomball on Google Maps">
+                    </iframe>
+                </div>
+
+                <div class="location-info">
+                    <div class="location-detail reveal reveal-delay-1">
+                        <div class="location-detail-icon">
+                            <svg viewBox="0 0 22 22"><path d="M11 1C6.6 1 3 4.6 3 9C3 15.2 11 21 11 21C11 21 19 15.2 19 9C19 4.6 15.4 1 11 1Z"/><circle cx="11" cy="9" r="3" fill="none"/></svg>
+                        </div>
+                        <div class="location-detail-content">
+                            <h4>Our Office</h4>
+                            <p>12346 Spring Cypress Rd<br>Tomball, TX 77377</p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail reveal reveal-delay-2">
+                        <div class="location-detail-icon">
+                            <svg viewBox="0 0 22 22"><path d="M8 8.6C8.7 10 9.8 11.2 11.1 12L12.4 10.7C12.6 10.5 12.9 10.4 13.1 10.5L16.1 11.4C16.4 11.5 16.6 11.8 16.6 12.1V15.1C16.6 15.4 16.4 15.6 16.1 15.6C9.3 15.6 3.9 10.2 3.9 3.4C3.9 3.1 4.1 2.9 4.4 2.9H7.4C7.7 2.9 7.9 3.1 8 3.4L8.9 6.4C8.9 6.6 8.9 6.9 8.7 7.1L8 8.6Z"/></svg>
+                        </div>
+                        <div class="location-detail-content">
+                            <h4>Call Us</h4>
+                            <a href="tel:+13463584856">(346) 358-4856</a>
+                        </div>
+                    </div>
+
+                    <div class="location-detail reveal reveal-delay-3">
+                        <div class="location-detail-icon">
+                            <svg viewBox="0 0 22 22"><circle cx="11" cy="11" r="9" fill="none"/><path d="M11 6V11.5L15 13.5" fill="none"/></svg>
+                        </div>
+                        <div class="location-detail-content">
+                            <h4>Business Hours</h4>
+                            <p>Monday &ndash; Sunday: 9:00 AM &ndash; 5:00 PM</p>
+                        </div>
+                    </div>
+
+                    <div class="location-detail reveal reveal-delay-4">
+                        <div class="location-detail-icon">
+                            <svg viewBox="0 0 22 22"><path d="M11 2L14.1 8.3L21 9.3L16 14.2L17.2 21L11 17.7L4.8 21L6 14.2L1 9.3L7.9 8.3L11 2Z"/></svg>
+                        </div>
+                        <div class="location-detail-content">
+                            <h4>5.0 Stars on Google</h4>
+                            <p>Rated Tomball's top roofing contractor</p>
+                        </div>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/9zLMWo7X15hruYkJA" target="_blank" rel="noopener" class="location-directions-btn reveal reveal-delay-4">
+                        Get Directions
+                        <svg viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="nav-logo">
+                        <svg class="nav-logo-icon" viewBox="0 0 42 42" fill="none">
+                            <path d="M21 4L38 18V38H28V28H14V38H4V18L21 4Z" stroke="#D4A43A" stroke-width="1.5" fill="none"/>
+                            <path d="M13 22L21 14L29 22" stroke="#D4A43A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                            <path d="M15 20L21 14L27 20" stroke="#D4A43A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M30 10H34V15" stroke="#D4A43A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div class="nav-logo-text">
+                            TITAN
+                            <span>Roofing & Exteriors</span>
+                        </div>
+                    </a>
+                    <p>Titan Roofing & Exteriors Tomball has served the greater Houston area with premium roofing solutions since 2011. Clean, fast, reliable.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook">
+                            <svg viewBox="0 0 16 16"><path d="M6.5 16V8.5H4V6h2.5V4c0-2.1 1.3-3.5 3.4-3.5.7 0 1.5.1 1.5.1v2h-.9c-.8 0-1 .5-1 1v2H12l-.5 2.5H9.5V16"/></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg viewBox="0 0 16 16"><rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.2" fill="none"/><circle cx="11.8" cy="4.2" r="0.8" fill="currentColor"/></svg>
+                        </a>
+                        <a href="#" aria-label="Google">
+                            <svg viewBox="0 0 16 16"><path d="M8 3C5.2 3 3 5.2 3 8s2.2 5 5 5c2.5 0 4.2-1.6 4.6-3.8H8V7.5h6.3c.1.5.2 1 .2 1.5 0 3.8-2.8 6.5-6.5 6.5S1.5 12.8 1.5 9 4.2 2.5 8 2.5c1.7 0 3.1.6 4.2 1.6L10.8 5.5C10 4.9 9.1 4.5 8 4.5" fill="currentColor"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#">Roof Installation</a></li>
+                        <li><a href="#">Roof Replacement</a></li>
+                        <li><a href="#">Storm Damage Repair</a></li>
+                        <li><a href="#">Metal Roofing</a></li>
+                        <li><a href="#">Commercial Roofing</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Warranties</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 18 18"><path d="M3 6.5L9 10.5L15 6.5"/><rect x="2" y="3.5" width="14" height="11" rx="2"/></svg>
+                        <span>info@titanroofingtomball.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 18 18"><path d="M6.6 7.8C7.2 9 8.1 10 9.2 10.8L10.3 9.7C10.5 9.5 10.7 9.5 10.9 9.5L13.5 10.3C13.8 10.4 14 10.6 14 10.9V13.5C14 13.8 13.8 14 13.5 14C7.7 14 3 9.3 3 3.5C3 3.2 3.2 3 3.5 3H6.1C6.4 3 6.6 3.2 6.7 3.5L7.5 6.1C7.5 6.3 7.5 6.5 7.3 6.7L6.6 7.8Z"/></svg>
+                        <a href="tel:+13463584856" style="color: var(--gray-400); transition: color 0.3s ease;">(346) 358-4856</a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 18 18"><path d="M9 1.5C5.7 1.5 3 4.2 3 7.5C3 12.4 9 16.5 9 16.5C9 16.5 15 12.4 15 7.5C15 4.2 12.3 1.5 9 1.5Z"/><circle cx="9" cy="7.5" r="2.5" fill="none"/></svg>
+                        <a href="https://maps.app.goo.gl/9zLMWo7X15hruYkJA" target="_blank" rel="noopener" style="color: var(--gray-400); transition: color 0.3s ease;"><span>12346 Spring Cypress Rd<br>Tomball, TX 77377</span></a>
+                    </div>
+                    <div class="footer-contact-item">
+                        <svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 5V9.5L12 11" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/></svg>
+                        <span>Mon – Sun: 9 AM – 5 PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Titan Roofing & Exteriors Tomball. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT
+         ========================================== -->
+    <script>
+        // ---- Navbar scroll effect ----
+        const nav = document.getElementById('nav');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+
+        // ---- Mobile nav toggle ----
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('active');
+            document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // ---- Scroll reveal ----
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ---- Animated counters ----
+        const counters = document.querySelectorAll('.stat-number[data-count]');
+        let countersAnimated = false;
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !countersAnimated) {
+                    countersAnimated = true;
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.dataset.count);
+                        const duration = 2000;
+                        const startTime = performance.now();
+
+                        function updateCounter(currentTime) {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            // Ease out quart
+                            const eased = 1 - Math.pow(1 - progress, 4);
+                            const current = Math.round(eased * target);
+
+                            counter.textContent = current.toLocaleString() + (target === 100 ? '%' : '+');
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCounter);
+                            }
+                        }
+
+                        requestAnimationFrame(updateCounter);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+
+        if (counters.length > 0) {
+            counterObserver.observe(counters[0].closest('.stats-bar-inner'));
+        }
+
+        // ---- Smooth scroll for anchor links ----
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ---- Form submit handler ----
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" style="animation: spin 1s linear infinite;">
+                    <circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="2" stroke-dasharray="40" stroke-dashoffset="10" stroke-linecap="round"/>
+                </svg>
+                Sending...
+            `;
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = `
+                    <svg viewBox="0 0 18 18" fill="none" width="18" height="18"><path d="M4 9L7.5 12.5L14 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Estimate Requested!
+                `;
+                btn.style.background = '#2E7D32';
+                btn.style.color = '#fff';
+
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.style.background = '';
+                    btn.style.color = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 3000);
+            }, 1500);
+        }
+
+        // ---- Spin animation for loader ----
+        const style = document.createElement('style');
+        style.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+        document.head.appendChild(style);
+    </script>
+
+</body>
+</html>
